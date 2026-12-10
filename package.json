@@ -5,9 +5,12 @@
   "type": "commonjs",
   "scripts": {
     "start": "vercel dev",
-    "test": "python3 -m unittest discover -s test -p 'test_*.py'"
+    "test": "node --test test/*.test.js && python3 -m unittest discover -s test -p 'test_*.py'",
+    "build": "node --test test/*.test.js && python3 -m unittest discover -s test -p 'test_*.py'"
   },
   "dependencies": {
+    "@vercel/functions": "^3.13.0",
+    "node-html-parser": "^9.0.17",
     "nodemailer": "^8.0.3"
   }
 }

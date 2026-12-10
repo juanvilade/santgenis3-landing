@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": [
+      "/",
+      "/index.html",
+      "/index.md",
+      "/llms.txt",
+      "/tour",
+      "/tour/",
+      "/tour/index.html",
+      "/tour/index.md",
+      "/tour.md"
+    ]
+  }
+}
