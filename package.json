@@ -5,8 +5,7 @@
   "type": "commonjs",
   "scripts": {
     "start": "vercel dev",
-    "test": "node --test test/*.test.js && python3 -m unittest discover -s test -p 'test_*.py'",
-    "build": "node -e \"const {spawnSync}=require('child_process'); const fs=require('fs'); const files=['api/contact.js','api/markdown.js',...fs.readdirSync('lib').filter(name=>name.endsWith('.js')).map(name=>'lib/'+name),'scripts/inject-structured-data.js']; for (const file of files) { const result=spawnSync(process.execPath,['--check',file],{stdio:'inherit'}); if (result.status) process.exit(result.status); } const proxy=spawnSync(process.execPath,['--check','--input-type=module'],{input:fs.readFileSync('proxy.js'),stdio:['pipe','inherit','inherit']}); if (proxy.status) process.exit(proxy.status);\""
+    "test": "node --test test/*.test.js && python3 -m unittest discover -s test -p 'test_*.py'"
   },
   "dependencies": {
     "@vercel/functions": "^3.13.0",
