@@ -4,7 +4,7 @@ import unittest
 
 
 INDEX = Path(__file__).resolve().parents[1] / "index.html"
-MODEL_URL = "https://sant-genis-3-maqueta.juan-vilade.chatgpt.site"
+MODEL_URL = "https://maqueta.santgenis3.com"
 
 
 class LandingParser(HTMLParser):
