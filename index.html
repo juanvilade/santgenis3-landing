@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SantGenís3 — Residencial Obra Nueva · Vall d'Hebron, Barcelona</title>
 <meta name="description" content="Promoción boutique de solo 8 viviendas en C/ Costa Pacheco 6-8, Sant Genís dels Agudells. Jardín, piscina, terraza, parking y etiqueta energética B.">
+<link rel="canonical" href="https://santgenis3.com/">
+<link rel="alternate" type="text/markdown" href="/index.md" title="Versión Markdown">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="SantGenís3">
+<meta property="og:url" content="https://santgenis3.com/">
+<meta property="og:title" content="SantGenís3 — Residencial Obra Nueva · Vall d'Hebron, Barcelona">
+<meta property="og:description" content="Promoción boutique de solo 8 viviendas en C/ Costa Pacheco 6-8, Sant Genís dels Agudells. Jardín, piscina, terraza, parking y etiqueta energética B.">
+<meta property="og:image" content="https://santgenis3.com/img/render_cp6-8.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -112,13 +121,25 @@ section{padding:6rem 2rem}
 /* PROJECT */
 .project{background:var(--white)}
 .project-types{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
-.project-type{padding:2rem;background:var(--cream);border-top:3px solid var(--gold)}
+.project-type{display:flex;flex-direction:column;padding:2rem;background:var(--cream);border-top:3px solid var(--gold)}
 .project-type h3{font-size:1.3rem;margin-bottom:.8rem}
 .project-type p{font-size:.9rem;color:var(--warm-gray)}
 .project-type .highlight{font-family:var(--font-heading);font-size:1.1rem;color:var(--charcoal);margin-top:1rem}
 .project-image{width:100%;margin-top:1rem;border-radius:2px;cursor:zoom-in;transition:opacity .25s,transform .25s}
 .project-image:hover{opacity:.92;transform:translateY(-2px)}
 .project-image.compact{max-height:210px;object-fit:contain}
+.typology-gallery{margin-top:auto;padding-top:1.5rem}
+.typology-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin-bottom:.8rem}
+.typology-options button:last-child:nth-child(odd){grid-column:1/-1}
+.typology-options[hidden],.typology-view[hidden]{display:none}
+.typology-options button{min-height:44px;padding:.45rem .6rem;border:1px solid var(--light-gray);background:var(--white);color:var(--charcoal);font:inherit;font-size:.75rem;line-height:1.4;cursor:pointer}
+.typology-options button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold);color:var(--white)}
+.typology-options button:focus-visible,.typology-zoom:focus-visible{outline:2px solid var(--charcoal);outline-offset:3px}
+.typology-view{margin:0}
+.typology-zoom{display:flex;width:100%;aspect-ratio:1;align-items:center;justify-content:center;background:var(--white);cursor:zoom-in}
+.typology-zoom img{width:100%;height:100%;object-fit:contain}
+.typology-view figcaption{margin-top:.6rem;font-size:.8rem;color:var(--charcoal)}
+.typology-view figcaption span{display:block;font-size:.72rem;color:var(--warm-gray)}
 .image-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(20,20,20,.86);padding:2rem;cursor:zoom-out}
 .image-modal.open{display:flex}
 .image-modal img{max-width:94vw;max-height:90vh;border-radius:3px;background:var(--cream);box-shadow:0 18px 60px rgba(0,0,0,.35)}
@@ -196,12 +217,373 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
 }
 @media(max-width:520px){.gallery-grid,.gallery-strip{grid-template-columns:1fr}.track-marquee{--fade-width:22px}.track-marquee-item{flex-basis:76vw;height:170px}}
 </style>
+<noscript><style>.project .reveal{opacity:1;transform:none}</style></noscript>
 
 <!-- Vercel Web Analytics -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://santgenis3.com/#webpage",
+      "url": "https://santgenis3.com/",
+      "name": "SantGenís3 — Residencial Obra Nueva · Vall d'Hebron, Barcelona",
+      "description": "Promoción boutique de solo 8 viviendas en C/ Costa Pacheco 6-8, Sant Genís dels Agudells. Jardín, piscina, terraza, parking y etiqueta energética B.",
+      "inLanguage": "es",
+      "mainEntity": {
+        "@id": "https://santgenis3.com/#santgenis3"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://santgenis3.com/#agudells-homes",
+      "name": "Agudells Homes",
+      "url": "https://santgenis3.com/",
+      "email": "hola@santgenis3.com",
+      "telephone": "+34686595039"
+    },
+    {
+      "@type": [
+        "Residence",
+        "ApartmentComplex"
+      ],
+      "@id": "https://santgenis3.com/#santgenis3",
+      "name": "SantGenís3",
+      "url": "https://santgenis3.com/",
+      "description": "Promoción boutique de solo 8 viviendas en C/ Costa Pacheco 6-8, Sant Genís dels Agudells. Jardín, piscina, terraza, parking y etiqueta energética B. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "C/ Costa Pacheco 6-8",
+        "addressLocality": "Barcelona",
+        "addressCountry": "ES"
+      },
+      "containedInPlace": {
+        "@type": "Place",
+        "name": "Sant Genís dels Agudells, Vall d'Hebron, Barcelona"
+      },
+      "numberOfAccommodationUnits": 8,
+      "image": "https://santgenis3.com/img/render_cp6-8.jpg",
+      "sponsor": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Fachada",
+          "value": "Ladrillo obra vista blanco con aislamiento térmico superior"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Carpintería",
+          "value": "PVC con rotura de puente térmico y doble acristalamiento bajo emisivo"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Persianas",
+          "value": "Motorizadas en todas las estancias principales"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Pavimento",
+          "value": "Laminado AC5 en tonos roble claro, salón y dormitorios"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Cocinas",
+          "value": "Alto grado de customización, muebles de diseño, encimeras porcelánicas"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Baños",
+          "value": "Gres porcelánico gran formato, grifería termostática, primeras marcas"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Climatización",
+          "value": "Aerotermia de alta eficiencia"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Eficiencia energética",
+          "value": "Etiqueta energética B"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Parking",
+          "value": "9 plazas, hormigón pulido, ascensor directo, preinstalación recarga VE"
+        }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://santgenis3.com/#maqueta",
+      "name": "Maqueta interactiva",
+      "url": "https://maqueta.santgenis3.com",
+      "description": "Herramienta visual de trabajo. No sustituye los planos ni la documentación contractual.",
+      "about": {
+        "@id": "https://santgenis3.com/#santgenis3"
+      }
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-1",
+      "name": "Bajo — Garden House",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Bajo",
+        "accommodationCategory": "Garden House",
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 108,
+          "unitCode": "MTK"
+        }
+      },
+      "description": "Garden House. Incluye trastero 10. 108 m² interior. 56 m² exterior Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "price": "590000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-2",
+      "name": "Primero 1ª — Garden House",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Primero 1ª",
+        "accommodationCategory": "Garden House",
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 68,
+          "unitCode": "MTK"
+        }
+      },
+      "description": "Garden House. 68 m² interior. 68 m² exterior Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "price": "490000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-3",
+      "name": "Primero 2ª — Garden House",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Primero 2ª",
+        "accommodationCategory": "Garden House",
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 150,
+          "unitCode": "MTK"
+        }
+      },
+      "description": "Garden House. Incluye trasteros 4–7. 150 m² interior. 139 m² exterior Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "price": "790000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-4",
+      "name": "Segundo 1ª — Mirador",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Segundo 1ª",
+        "accommodationCategory": "Mirador",
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 67,
+          "unitCode": "MTK"
+        }
+      },
+      "description": "Mirador. Incluye una plaza de aparcamiento. 67 m² interior. 9 m² exterior Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "price": "390000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-5",
+      "name": "Segundo 2ª — Mirador",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Segundo 2ª",
+        "accommodationCategory": "Mirador",
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 67,
+          "unitCode": "MTK"
+        }
+      },
+      "description": "Mirador. Incluye una plaza de aparcamiento. 67 m² interior. 11 m² exterior Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "price": "390000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-6",
+      "name": "Tercero 1ª — Mirador",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Tercero 1ª",
+        "accommodationCategory": "Mirador",
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 67,
+          "unitCode": "MTK"
+        }
+      },
+      "description": "Mirador. Incluye una plaza de aparcamiento. 67 m² interior. 9 m² exterior Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "price": "390000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-7",
+      "name": "Tercero 2ª — Mirador",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Tercero 2ª",
+        "accommodationCategory": "Mirador",
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 67,
+          "unitCode": "MTK"
+        }
+      },
+      "description": "Mirador. Incluye una plaza de aparcamiento. 67 m² interior. 11 m² exterior Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "price": "390000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-8",
+      "name": "Ático — Ático",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Ático",
+        "accommodationCategory": "Ático",
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 67,
+          "unitCode": "MTK"
+        }
+      },
+      "description": "Ático. 67 m² interior. 78 m² exterior Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "price": "540000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-9",
+      "name": "Aparcamientos adicionales",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Aparcamientos adicionales"
+      },
+      "description": "Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 25000,
+        "priceCurrency": "EUR",
+        "valueAddedTaxIncluded": false
+      }
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-10",
+      "name": "Trasteros adicionales",
+      "url": "https://santgenis3.com/",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Trasteros adicionales"
+      },
+      "description": "Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones."
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://santgenis3.com/#offer-miradores-unidos",
+      "name": "Los Miradores (5 hab.)",
+      "url": "https://santgenis3.com/",
+      "price": "730000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false,
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": "https://santgenis3.com/#agudells-homes"
+      },
+      "description": "4 viviendas de dos dormitorios con luminosidad excepcional. Terrazas privadas de 9-11 m². Posibilidad de unir dos viviendas al mismo nivel para obtener una vivienda de 5 habitaciones y 140 m². Plantas 2 y 3 · 390.000 € (2 hab.) / 730.000 € (5 hab.) Precios sin impuestos ni gastos. Vivienda: IVA 10% + AJD 1,5%. Anexos: tipo aplicable según adquisición. Gastos de notaría, registro y gestoría a cargo del comprador. Los precios pueden variar sin previo aviso; a efectos comerciales, prevalecerán en cada momento los precios vigentes publicados en este sitio web frente a cualquier comunicación anterior o de terceros. © 2026 Agudells Homes. Todos los derechos reservados.\nEl presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.",
+      "itemOffered": {
+        "@type": "Accommodation",
+        "name": "Los Miradores (5 hab.)",
+        "numberOfRooms": 5,
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 140,
+          "unitCode": "MTK"
+        }
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -229,7 +611,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
   </video>
   <p class="subtitle">Promoción boutique de solo 8 viviendas · C/ Costa Pacheco 6-8</p>
   <h1>SantGenís3</h1>
-  <p class="delivery">Obra nueva en Vall d'Hebron, Barcelona · Entrega prevista 1T 2028</p>
+  <p class="delivery">Obra nueva en Vall d'Hebron, Barcelona</p>
   <a href="#contact" class="btn">Agenda una presentación privada</a>
 </section>
 
@@ -289,7 +671,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
         <h2 class="section-title">Explora el proyecto en 3D</h2>
         <p class="section-text">Gira el edificio, separa sus plantas y recorre la distribución, las terrazas y los espacios exteriores desde cualquier ángulo.</p>
         <p class="model-3d-note">Herramienta visual de trabajo. No sustituye los planos ni la documentación contractual.</p>
-        <a class="btn" href="https://sant-genis-3-maqueta.juan-vilade.chatgpt.site" target="_blank" rel="noopener noreferrer">Abrir la maqueta 3D</a>
+        <a class="btn" href="https://maqueta.santgenis3.com" target="_blank" rel="noopener noreferrer">Abrir la maqueta 3D</a>
       </div>
     </div>
   </div>
@@ -341,20 +723,82 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
         <h3>Garden Houses</h3>
         <p>3 viviendas con jardín privado y piscina. Espacios exteriores de 50 a 150 m². Entre 2 y 4 habitaciones. Hogares concebidos como villas urbanas donde la amplitud fluye sin barreras hacia un oasis verde.</p>
         <p class="highlight">Plantas 0 y 1 · Desde 490.000 €</p>
-        <img src="img/render_garden_houses_clean.png" alt="Planta Garden House" class="project-image compact" loading="lazy">
+        <div class="typology-gallery" aria-label="Isométricos de Garden Houses">
+          <div class="typology-options" role="group" aria-label="Seleccionar vivienda" hidden>
+            <button type="button" aria-pressed="false" aria-controls="iso-bajo-1">Bajo 1.ª</button>
+            <button type="button" aria-pressed="false" aria-controls="iso-primero-1">Primero 1.ª</button>
+            <button type="button" aria-pressed="false" aria-controls="iso-primero-2-duplex">Primero 2.ª · Dúplex</button>
+          </div>
+          <figure class="typology-view" id="iso-bajo-1">
+            <a class="typology-zoom" href="img/isometricos-v8/bajo-1.webp" aria-label="Ampliar isométrico de Bajo 1.ª">
+              <img src="img/isometricos-v8/bajo-1-640.webp" srcset="img/isometricos-v8/bajo-1-640.webp 640w, img/isometricos-v8/bajo-1.webp 1448w" sizes="(max-width:768px) calc(100vw - 112px), (max-width:1100px) 28vw, 282px" width="1448" height="1086" alt="Isométrico de Bajo 1.ª, Garden Houses" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Bajo 1.ª<span>Pulsa la imagen para ampliar</span></figcaption>
+          </figure>
+          <figure class="typology-view" id="iso-primero-1">
+            <a class="typology-zoom" href="img/isometricos-v8/primero-1.webp" aria-label="Ampliar isométrico de Primero 1.ª">
+              <img src="img/isometricos-v8/primero-1-640.webp" srcset="img/isometricos-v8/primero-1-640.webp 640w, img/isometricos-v8/primero-1.webp 1448w" sizes="(max-width:768px) calc(100vw - 112px), (max-width:1100px) 28vw, 282px" width="1448" height="1086" alt="Isométrico de Primero 1.ª, Garden Houses" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Primero 1.ª<span>Pulsa la imagen para ampliar</span></figcaption>
+          </figure>
+          <figure class="typology-view" id="iso-primero-2-duplex">
+            <a class="typology-zoom" href="img/isometricos-v8/primero-2-duplex.webp" aria-label="Ampliar isométrico de Primero 2.ª · Dúplex">
+              <img src="img/isometricos-v8/primero-2-duplex-640.webp" srcset="img/isometricos-v8/primero-2-duplex-640.webp 640w, img/isometricos-v8/primero-2-duplex.webp 1254w" sizes="(max-width:768px) calc(100vw - 112px), (max-width:1100px) 28vw, 282px" width="1254" height="1254" alt="Isométrico de Primero 2.ª · Dúplex, Garden Houses, vivienda y anexos en dos niveles" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Primero 2.ª · Dúplex<span>Pulsa la imagen para ampliar</span></figcaption>
+          </figure>
+        </div>
       </div>
       <div class="project-type">
         <h3>Los Miradores</h3>
         <p>4 viviendas de dos dormitorios con luminosidad excepcional. Terrazas privadas de 9-11 m². Posibilidad de unir dos viviendas al mismo nivel para obtener una vivienda de 5 habitaciones y 140 m².</p>
         <p class="highlight">Plantas 2 y 3 · 390.000 € (2 hab.) / 730.000 € (5 hab.)</p>
         <p>Cada vivienda de 2 habitaciones incluye una plaza de aparcamiento.</p>
-        <img src="img/render_miradores_combo_clean.png" alt="Plantas Miradores independientes y unidos" class="project-image compact" loading="lazy">
+        <div class="typology-gallery" aria-label="Isométricos de Los Miradores">
+          <div class="typology-options" role="group" aria-label="Seleccionar vivienda" hidden>
+            <button type="button" aria-pressed="false" aria-controls="iso-segundo-1">Segundo 1.ª</button>
+            <button type="button" aria-pressed="false" aria-controls="iso-segundo-2">Segundo 2.ª</button>
+            <button type="button" aria-pressed="false" aria-controls="iso-tercero-1">Tercero 1.ª</button>
+            <button type="button" aria-pressed="false" aria-controls="iso-tercero-2">Tercero 2.ª</button>
+          </div>
+          <figure class="typology-view" id="iso-segundo-1">
+            <a class="typology-zoom" href="img/isometricos-v8/segundo-1.webp" aria-label="Ampliar isométrico de Segundo 1.ª">
+              <img src="img/isometricos-v8/segundo-1-640.webp" srcset="img/isometricos-v8/segundo-1-640.webp 640w, img/isometricos-v8/segundo-1.webp 1448w" sizes="(max-width:768px) calc(100vw - 112px), (max-width:1100px) 28vw, 282px" width="1448" height="1086" alt="Isométrico de Segundo 1.ª, Los Miradores" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Segundo 1.ª<span>Pulsa la imagen para ampliar</span></figcaption>
+          </figure>
+          <figure class="typology-view" id="iso-segundo-2">
+            <a class="typology-zoom" href="img/isometricos-v8/segundo-2.webp" aria-label="Ampliar isométrico de Segundo 2.ª">
+              <img src="img/isometricos-v8/segundo-2-640.webp" srcset="img/isometricos-v8/segundo-2-640.webp 640w, img/isometricos-v8/segundo-2.webp 1448w" sizes="(max-width:768px) calc(100vw - 112px), (max-width:1100px) 28vw, 282px" width="1448" height="1086" alt="Isométrico de Segundo 2.ª, Los Miradores" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Segundo 2.ª<span>Pulsa la imagen para ampliar</span></figcaption>
+          </figure>
+          <figure class="typology-view" id="iso-tercero-1">
+            <a class="typology-zoom" href="img/isometricos-v8/tercero-1.webp" aria-label="Ampliar isométrico de Tercero 1.ª">
+              <img src="img/isometricos-v8/tercero-1-640.webp" srcset="img/isometricos-v8/tercero-1-640.webp 640w, img/isometricos-v8/tercero-1.webp 1448w" sizes="(max-width:768px) calc(100vw - 112px), (max-width:1100px) 28vw, 282px" width="1448" height="1086" alt="Isométrico de Tercero 1.ª, Los Miradores" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Tercero 1.ª<span>Pulsa la imagen para ampliar</span></figcaption>
+          </figure>
+          <figure class="typology-view" id="iso-tercero-2">
+            <a class="typology-zoom" href="img/isometricos-v8/tercero-2.webp" aria-label="Ampliar isométrico de Tercero 2.ª">
+              <img src="img/isometricos-v8/tercero-2-640.webp" srcset="img/isometricos-v8/tercero-2-640.webp 640w, img/isometricos-v8/tercero-2.webp 1448w" sizes="(max-width:768px) calc(100vw - 112px), (max-width:1100px) 28vw, 282px" width="1448" height="1086" alt="Isométrico de Tercero 2.ª, Los Miradores" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Tercero 2.ª<span>Pulsa la imagen para ampliar</span></figcaption>
+          </figure>
+        </div>
       </div>
       <div class="project-type">
         <h3>El Ático</h3>
         <p>Vivienda única que redefine la libertad urbana. Inmensa terraza privada de casi 80 m² con jacuzzi. Vistas panorámicas infinitas sobre Barcelona. Privacidad absoluta.</p>
         <p class="highlight">Planta 4 · 540.000 €</p>
-        <img src="img/render_atico_clean.png" alt="Planta Ático" class="project-image compact" loading="lazy">
+        <div class="typology-gallery" aria-label="Isométricos de El Ático">
+          <figure class="typology-view" id="iso-atico">
+            <a class="typology-zoom" href="img/isometricos-v8/atico.webp" aria-label="Ampliar isométrico de Ático">
+              <img src="img/isometricos-v8/atico-640.webp" srcset="img/isometricos-v8/atico-640.webp 640w, img/isometricos-v8/atico.webp 1448w" sizes="(max-width:768px) calc(100vw - 112px), (max-width:1100px) 28vw, 282px" width="1448" height="1086" alt="Isométrico de Ático, El Ático" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Ático<span>Pulsa la imagen para ampliar</span></figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </div>
@@ -412,11 +856,13 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
     <h2 class="section-title">Del plano a tu hogar</h2>
     <div class="timeline">
       <div class="timeline-item done"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Diciembre 2025</span><p class="label">Licencia de obras obtenida ✓</p></div></div>
-      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Junio — Septiembre 2026</span><p class="label">Derribo y excavación</p></div></div>
-      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Octubre 2026 — Enero 2027</span><p class="label">Cimentación y estructura</p></div></div>
-      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Febrero — Julio 2027</span><p class="label">Instalaciones y cerramientos</p></div></div>
-      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Septiembre — Diciembre 2027</span><p class="label">Acabados</p></div></div>
-      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">1T 2028</span><p class="label">Entrega de llaves</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Enero — abril 2026</span><p class="label">Proyecto de derribo presentado; a la espera de licencia</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Mayo — julio 2026</span><p class="label">Actualización del proyecto a CTE y habitabilidad presentada</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Julio — octubre 2026</span><p class="label">Licitación de las obras (en curso) y acometidas provisionales de obra (en curso)</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Noviembre 2026 — febrero 2027</span><p class="label">Derribo, excavación y cimentación</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Marzo — julio 2027</span><p class="label">Estructura y envolvente</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Septiembre — diciembre 2027</span><p class="label">Instalaciones y carpinterías</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="date">Enero — marzo 2028</span><p class="label">Acabados</p></div></div>
     </div>
   </div>
 </section>
@@ -464,7 +910,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
   <p style="margin-top:.5rem;max-width:800px;margin-left:auto;margin-right:auto">El presente contenido tiene carácter meramente informativo y comercial, y no constituye oferta vinculante. Las superficies, calidades y plazos son orientativos y pueden sufrir modificaciones.</p>
 </footer>
 
-<div class="image-modal" id="imageModal" aria-hidden="true">
+<div class="image-modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Imagen ampliada" aria-hidden="true">
   <button type="button" id="imageModalClose" aria-label="Cerrar imagen ampliada">×</button>
   <img id="imageModalImg" src="" alt="">
 </div>
@@ -488,6 +934,38 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const imageModal=document.getElementById('imageModal');
 const imageModalImg=document.getElementById('imageModalImg');
 const imageModalClose=document.getElementById('imageModalClose');
+let imageModalReturnFocus=null;
+let imageModalPreviousOverflow='';
+
+// One approved view per home, with all views available when JavaScript is disabled.
+document.querySelectorAll('.typology-gallery').forEach(gallery=>{
+  const views=[...gallery.querySelectorAll('.typology-view')];
+  const options=gallery.querySelector('.typology-options');
+  if(options){
+    const buttons=[...options.querySelectorAll('button')];
+    function selectView(id){
+      views.forEach(view=>{view.hidden=view.id!==id});
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.getAttribute('aria-controls')===id)));
+    }
+    selectView(views[0].id);
+    options.hidden=false;
+    buttons.forEach(button=>button.addEventListener('click',()=>selectView(button.getAttribute('aria-controls'))));
+  }
+  gallery.querySelectorAll('.typology-zoom').forEach(link=>{
+    link.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+      event.preventDefault();
+      imageModalImg.src=link.href;
+      imageModalImg.alt=link.querySelector('img').alt;
+      imageModalReturnFocus=link;
+      imageModalPreviousOverflow=document.body.style.overflow;
+      document.body.style.overflow='hidden';
+      imageModal.classList.add('open');
+      imageModal.setAttribute('aria-hidden','false');
+      imageModalClose.focus();
+    });
+  });
+});
 document.querySelectorAll('.project-image').forEach(img=>{
   img.addEventListener('click',()=>{
     imageModalImg.src=img.src;
@@ -606,10 +1084,21 @@ function closeImageModal(){
   imageModal.classList.remove('open');
   imageModal.setAttribute('aria-hidden','true');
   imageModalImg.src='';
+  if(imageModalReturnFocus){
+    document.body.style.overflow=imageModalPreviousOverflow;
+    imageModalReturnFocus.focus({preventScroll:true});
+    imageModalReturnFocus=null;
+  }
 }
 imageModal.addEventListener('click',(event)=>{if(event.target===imageModal) closeImageModal()});
 imageModalClose.addEventListener('click',closeImageModal);
 document.addEventListener('keydown',(event)=>{if(event.key==='Escape'&&imageModal.classList.contains('open')) closeImageModal()});
+imageModal.addEventListener('keydown',event=>{
+  if(event.key==='Tab'){
+    event.preventDefault();
+    imageModalClose.focus();
+  }
+});
 
 // Contact form
 const contactForm=document.getElementById('contactForm');

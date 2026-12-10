@@ -1,0 +1,60 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.santgenis3.com"
+        }
+      ],
+      "destination": "https://santgenis3.com/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/index.html",
+      "destination": "/tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/",
+      "destination": "/tour",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
+        }
+      ]
+    },
+    {
+      "source": "/tour",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</tour/index.md>; rel=\"alternate\"; type=\"text/markdown\""
+        }
+      ]
+    }
+  ],
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": [
+      "/index.md",
+      "/llms.txt",
+      "/tour/index.md",
+      "/tour.md"
+    ]
+  }
+}
