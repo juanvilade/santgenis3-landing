@@ -146,8 +146,15 @@ describe('structured data', () => {
     assert.deepEqual(jsonLd(homeHtml), schema);
     assert.deepEqual(jsonLd(tourHtml), buildTourSchema(tourHtml));
     assert.match(homeHtml, /<link rel="canonical" href="https:\/\/santgenis3\.com\/">/);
+    assert.match(homeHtml, /<meta property="og:url" content="https:\/\/santgenis3\.com\/">/);
+    assert.match(homeHtml, /<meta property="og:title" content="SantGenís3 — Residencial Obra Nueva · Vall d'Hebron, Barcelona">/);
+    assert.equal(homeHtml.includes('hreflang'), false);
     assert.match(homeHtml, /<link rel="alternate" type="text\/markdown" href="\/index\.md"/);
+    assert.match(tourHtml, /<link rel="canonical" href="https:\/\/santgenis3\.com\/tour">/);
+    assert.match(tourHtml, /<meta property="og:url" content="https:\/\/santgenis3\.com\/tour">/);
+    assert.match(tourHtml, /<meta name="description" content="Los Miradores · 67m² · Planta tipo">/);
     assert.match(tourHtml, /<link rel="alternate" type="text\/markdown" href="\/tour\/index\.md"/);
+    assert.equal(tourHtml.includes('hreflang'), false);
     assert.equal(homeHtml.split('<body>')[1].includes('application/ld+json'), false);
   });
 });
@@ -158,8 +165,8 @@ describe('rendered responses', () => {
     assert.match(markdown.headers['Content-Type'], /^text\/markdown/);
     assert.match(markdown.headers.Link, /<https:\/\/santgenis3\.com\/>; rel="canonical"/);
     assert.equal(markdown.headers['X-Robots-Tag'], 'noindex');
-    assert.match(markdown.headers.Vary, /Accept, User-Agent/);
-    assert.equal(markdown.headers['Cache-Control'], 'private, no-store');
+    assert.equal(markdown.headers.Vary, undefined);
+    assert.equal(markdown.headers['Cache-Control'], 'public, max-age=0, must-revalidate');
     assert.ok(markdown.body.includes('590.000 €'));
 
     const tour = renderPage('tour', { host: 'preview.vercel.app', proto: 'https' });

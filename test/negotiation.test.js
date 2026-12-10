@@ -57,62 +57,48 @@ describe('markdown preference', () => {
 });
 
 describe('negotiation', () => {
-  it('serves html to a normal browser and to curl', () => {
-    for (const ua of [BROWSER, 'curl/8.5.0']) {
-      const result = decision(ua, 'text/html');
+  it('serves the same html to people, Googlebot, Bingbot and GPTBot', () => {
+    const cases = [
+      decision(BROWSER, 'text/html', '/'),
+      decision('curl/8.5.0', 'text/markdown', '/'),
+      decision(GOOGLE, 'text/markdown', '/'),
+      decision(BING, 'text/html', '/tour'),
+      decision('GPTBot/1.2', 'text/html', '/'),
+      decision('ClaudeBot', 'text/markdown', '/tour/'),
+    ];
+    for (const result of cases) {
       assert.equal(result.action, 'static');
       assert.equal(result.format, 'html');
-      assert.equal(result.visitorClass, 'humano');
-      assert.match(result.headers.Link, /rel="alternate"; type="text\/markdown"/);
-      assert.match(result.headers.Vary, /Accept/);
-      assert.match(result.headers.Vary, /User-Agent/);
-      assert.equal(result.headers['X-Robots-Tag'], undefined);
+      assert.equal(result.headers.Vary, undefined);
+      assert.equal(result.rewrite, undefined);
     }
   });
 
-  it('serves markdown when Accept prefers text/markdown', () => {
-    const result = decision('curl/8.5.0', 'text/markdown');
-    assert.equal(result.action, 'render');
-    assert.equal(result.format, 'markdown');
-    assert.equal(result.page, 'home');
-    assert.equal(result.rewrite, '/api/markdown?page=home');
+  it('serves markdown only at the markdown urls and llms.txt', () => {
+    const home = decision(GOOGLE, 'text/html', '/index.md');
+    assert.equal(home.action, 'render');
+    assert.equal(home.format, 'markdown');
+    assert.equal(home.rewrite, '/api/markdown?page=home');
+    assert.equal(home.headers.Vary, undefined);
+
+    const tour = decision('GPTBot/1.2', '*/*', '/tour/index.md');
+    assert.equal(tour.action, 'render');
+    assert.equal(tour.page, 'tour');
+
+    const alias = decision(BROWSER, 'text/markdown', '/tour.md');
+    assert.equal(alias.action, 'render');
+
+    const llms = decision(BROWSER, '*/*', '/llms.txt');
+    assert.equal(llms.action, 'render');
+    assert.equal(llms.format, 'llms');
+    assert.equal(llms.page, 'llms');
   });
 
-  it('serves markdown to known AI agents even if they ask for html', () => {
-    const result = decision('Mozilla/5.0 (compatible; GPTBot/1.2)', 'text/html');
-    assert.equal(result.visitorClass, 'agente-ia');
-    assert.equal(result.action, 'render');
-    assert.equal(result.format, 'markdown');
-  });
-
-  it('keeps html for Googlebot and Bingbot even when they ask for markdown', () => {
-    for (const ua of [GOOGLE, BING]) {
-      const result = decision(ua, 'text/markdown');
-      assert.equal(result.visitorClass, 'buscador');
-      assert.equal(result.action, 'static');
-      assert.equal(result.format, 'html');
-    }
-  });
-
-  it('serves the markdown document itself to every caller, including Googlebot', () => {
-    const result = decision(GOOGLE, 'text/html', '/index.md');
-    assert.equal(result.action, 'render');
-    assert.equal(result.format, 'markdown');
-    assert.equal(result.visitorClass, 'buscador');
-  });
-
-  it('negotiates the tour and llms.txt separately', () => {
-    assert.equal(decision('ClaudeBot', 'text/html', '/tour').rewrite, '/api/markdown?page=tour');
-    assert.equal(decision(BROWSER, 'text/html', '/tour/').action, 'static');
-    assert.equal(decision(BROWSER, '*/*', '/llms.txt').page, 'llms');
-    assert.equal(decision(BROWSER, '*/*', '/llms.txt').format, 'llms');
-  });
-
-  it('does not negotiate asset or unsafe methods', () => {
+  it('does not negotiate assets or unsafe methods', () => {
     const asset = negotiate({ method: 'GET', pathname: '/img/render_cp6-8.jpg', userAgent: 'GPTBot' });
     assert.equal(asset.action, 'static');
     assert.deepEqual(asset.headers, {});
-    const post = negotiate({ method: 'POST', pathname: '/', userAgent: 'GPTBot' });
+    const post = negotiate({ method: 'POST', pathname: '/index.md', userAgent: 'GPTBot' });
     assert.equal(post.action, 'static');
   });
 });

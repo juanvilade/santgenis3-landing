@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santgenis3.com/sitemap.xml
