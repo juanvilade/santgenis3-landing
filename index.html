@@ -73,8 +73,12 @@ section{padding:6rem 2rem}
 .model-3d .section-title{color:var(--white)}
 .model-3d .section-text{color:rgba(255,255,255,.74)}
 .model-3d-note{margin:1.5rem 0 2rem;padding-left:1rem;border-left:2px solid var(--gold-light);color:rgba(255,255,255,.62);font-size:.86rem;line-height:1.6}
+.model-3d-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:.75rem}
 .model-3d .btn{background:var(--gold-light);color:#1A2D29}
 .model-3d .btn:hover{background:var(--white);color:#1A2D29}
+.model-3d-actions .btn{flex:1 1 0;min-width:0;padding:.9rem .85rem;text-align:center;white-space:nowrap;letter-spacing:.08em}
+.model-3d .btn-outline{background:transparent;color:var(--gold-light);border:1px solid var(--gold-light)}
+.model-3d .btn-outline:hover{background:var(--white);color:#1A2D29;border-color:var(--white)}
 
 /* LOCATION */
 .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
@@ -184,6 +188,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
   .video-layout{grid-template-columns:1fr;gap:1.5rem}
   .model-3d-layout{grid-template-columns:1fr;gap:2.5rem}
   .model-3d-visual{min-height:350px}
+  .model-3d-actions .btn{padding:.85rem .7rem;font-size:.78rem;letter-spacing:.06em}
   .location-grid{grid-template-columns:1fr}
   .gallery-grid,.gallery-strip{grid-template-columns:1fr 1fr}
   .project-types{grid-template-columns:1fr}
@@ -194,7 +199,13 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
   .project-image.compact{max-height:none}
   section{padding:4rem 1.5rem}
 }
-@media(max-width:520px){.gallery-grid,.gallery-strip{grid-template-columns:1fr}.track-marquee{--fade-width:22px}.track-marquee-item{flex-basis:76vw;height:170px}}
+@media(max-width:520px){
+  .gallery-grid,.gallery-strip{grid-template-columns:1fr}
+  .track-marquee{--fade-width:22px}
+  .track-marquee-item{flex-basis:76vw;height:170px}
+  .model-3d-actions{gap:.55rem}
+  .model-3d-actions .btn{padding:.8rem .45rem;font-size:.72rem;letter-spacing:.05em}
+}
 </style>
 
 <!-- Vercel Web Analytics -->
@@ -289,7 +300,10 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
         <h2 class="section-title">Explora el proyecto en 3D</h2>
         <p class="section-text">Gira el edificio, separa sus plantas y recorre la distribución, las terrazas y los espacios exteriores desde cualquier ángulo.</p>
         <p class="model-3d-note">Herramienta visual de trabajo. No sustituye los planos ni la documentación contractual.</p>
-        <a class="btn" href="https://sant-genis-3-maqueta.juan-vilade.chatgpt.site" target="_blank" rel="noopener noreferrer">Abrir la maqueta 3D</a>
+        <div class="model-3d-actions">
+          <a class="btn" href="https://recorrido.santgenis3.com" target="_blank" rel="noopener noreferrer">Recorrido virtual</a>
+          <a class="btn btn-outline" href="https://maqueta.santgenis3.com" target="_blank" rel="noopener noreferrer">Maqueta 3D</a>
+        </div>
       </div>
     </div>
   </div>
